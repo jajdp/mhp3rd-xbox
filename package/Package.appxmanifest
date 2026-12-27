@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing to edit here. tools/empaquetar.ps1 fills in Publisher with the subject of YOUR signing certificate (Windows
+     wants the two to be identical) and Version with its -Version. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  IgnorableNamespaces="uap mp">
+
+  <!-- Name is how the console knows it is the same game: its save, its settings and its disc hang from it. -->
+  <Identity
+    Name="MonsterHunterPortable3rd"
+    Publisher="CN=FILLED-IN-WHEN-PACKAGING"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+
+  <mp:PhoneIdentity PhoneProductId="8aef8f4d-13e4-4493-bf10-f0d278920db4" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+
+  <Properties>
+    <DisplayName>Monster Hunter Portable 3rd</DisplayName>
+    <PublisherDisplayName>mhp3rd-xbox</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <!-- The C++ libraries go here, as a dependency. With their DLLs inside the package it installs, and then does not open:
+       0x8027025B. -->
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+    <PackageDependency Name="Microsoft.VCLibs.140.00" MinVersion="14.0.33519.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+  </Dependencies>
+
+  <!-- A real language, and not Visual Studio's "x-generate": that one is for its own projects, and the console rejects it
+       with 0x80070057. -->
+  <Resources>
+    <Resource Language="EN-US"/>
+    <Resource uap:Scale="200"/>
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="Yakumo.exe" EntryPoint="Yakumo.App">
+      <uap:VisualElements
+        DisplayName="Monster Hunter Portable 3rd"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        Description="UWP build of Yakumo, the recompilation of Monster Hunter Portable 3rd HD Ver., for an Xbox in Developer Mode"
+        BackgroundColor="#000000">
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+        <uap:DefaultTile/>
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+</Package>

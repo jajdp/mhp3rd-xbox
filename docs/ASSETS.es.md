@@ -1,19 +1,31 @@
-# Los mosaicos del paquete
+# Las imágenes del paquete
 
 *(English: [ASSETS.md](ASSETS.md))*
 
-El manifiesto nombra cinco imágenes, y **este repositorio no trae ninguna**: las del paquete real se
-hicieron con el propio material artístico del juego. Las pones tú.
+**Aquí no hay nada que tengas que hacer.** Las imágenes que falten se dibujan al empaquetar: un fondo oscuro con una **M**. Las que
+hubo en la consola se hicieron con el arte del propio juego, que es de Capcom, así que no están aquí
+([`../NOTICE.es.md`](../NOTICE.es.md)).
 
-| Archivo | Medida |
-|---|---|
-| `StoreLogo.png` | 50 × 50 |
-| `Square150x150Logo.png` | 150 × 150 |
-| `Square44x44Logo.png` | 44 × 44 |
-| `Wide310x150Logo.png` | 310 × 150 |
-| `SplashScreen.png` | 620 × 300 |
+## Poner las tuyas
 
-`tools/mosaicos.py` las genera a partir de una imagen tuya. PNG de 32 bits con alfa.
+1. Crea la carpeta `C:\mhp3rd\mhp3rd-xbox\package\Assets` y copia en ella tus PNG, con los nombres de la tabla. Las que no pongas se
+   dibujan.
+2. Haz otra vez el paquete, el paso 5 de [INSTALL.es.md](INSTALL.es.md#5-el-paquete), con un `-Version` **más alto**: con el mismo,
+   la consola se queda con las imágenes de antes.
 
-Que el arte que hagas sea tuyo: el material del juego es de sus dueños, y un paquete que lo lleve es
-un paquete que no puedes compartir.
+| Archivo | Medida | Qué hace la consola con él |
+|---|---|---|
+| `Square150x150Logo.png` | 150×150 | **El mosaico que se ve** en Mis juegos y aplicaciones |
+| `SplashScreen.png` | 620×300 | **La pantalla de carga** |
+| `Square44x44Logo.png` | 44×44 | El icono pequeño, en las listas |
+| `StoreLogo.png` | 50×50 | El logotipo del paquete |
+
+Las dos primeras son las que importan. Lo que es fácil equivocar:
+
+- **Las medidas exactas.** La consola no te las reescala: una medida rara sale recortada o con márgenes.
+- **Lo transparente sale negro.** Es el `BackgroundColor` del manifiesto.
+- **Sin textos dentro del archivo.** Un PNG exportado por una herramienta de capturas puede llevar dentro una ruta o el nombre de
+  una máquina, que es una cosa rara que entregar junto a una imagen.
+
+Para volver a las sencillas, borra esa carpeta `Assets`. Git no mira lo que pongas en ella, así que actualizar este repositorio no
+la toca.

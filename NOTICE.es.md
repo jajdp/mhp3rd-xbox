@@ -2,39 +2,30 @@
 
 *(English: [NOTICE.md](NOTICE.md))*
 
-## Sin afiliación
+## Sin relación con nadie
 
-Esto es un proyecto de aficionado, no oficial y sin ánimo de lucro. **No está afiliado a Capcom,
-Sony ni Microsoft**, ni cuenta con su respaldo, ni lo está con
-[TeamGDB](https://github.com/TeamGDB/Yakumo), autores de Yakumo, ni con el proyecto Mesa.
-*Monster Hunter Portable 3rd*, *Xbox* y todos los nombres y marcas relacionados son de sus
-respectivos propietarios.
+Proyecto de aficionado, no oficial y sin ánimo de lucro. **No está afiliado, respaldado ni relacionado con** Capcom, Sony, Microsoft ni
+con los autores de los proyectos en los que se apoya. *Monster Hunter Portable 3rd*, *PSP*, *PlayStation*, *Xbox* y todos los nombres y
+marcas relacionados son de sus respectivos dueños. Aquí no se vende nada.
 
-Aquí no se vende nada, y nada de esto está monetizado.
+## Lo que este repositorio no reparte
 
-## Qué no distribuye este repositorio
+Ninguna imagen de disco. Ningún código del juego, ni como está en el disco ni traducido. Ningún programa compilado ni paquete. Ninguna
+partida. Ninguna de las bibliotecas que van en el paquete. Ninguna imagen del paquete: las que se usaron en la consola se hicieron con
+el arte del propio juego. Ningún certificado de firma, ni la huella de uno. El `.gitignore` lo bloquea todo.
 
-Ni ISO. Ni datos, recursos, música o películas del juego. Ni ejecutable compilado. Ni `.msix`. Ni
-partidas. Ni mosaicos del paquete. Ni ningún binario de terceros: ni Mesa, ni Dozen, ni SDL3, ni el
-FFmpeg que esto compila —el guion que lo compila está aquí; el resultado, no—.
+Los guiones bajan los demás proyectos de donde los publican sus autores, en tu PC, cuando los ejecutas. La imagen de disco es tuya, y
+nunca pasa por aquí.
 
-## Qué contiene de trabajo de otros
+## Lo que sí contiene de otros
 
-**Parches contra Yakumo**, que es **MIT**. El script de parcheo cita las líneas de su código que
-cada cambio comprueba antes de escribir, para fallar en seguro en vez de estropear un árbol que no
-reconoce. La MIT lo permite, y este repositorio se publica bajo
-[esa misma licencia](LICENSE).
+| | Líneas | Qué es | Licencia |
+|---|---|---|---|
+| De Yakumo | 120 | En `patches/01-yakumo-uwp.patch`: las 5 líneas que cambia y las 115 de alrededor, que el parche necesita para encontrar su sitio | [MIT](LICENSE), © 2026 PSPRecomp contributors, © 2026 Yakumo contributors |
+| Nuestro | el resto | Lo que añade el parche, la entrada para la consola, la biblioteca que hace las veces de Vulkan, los guiones, el manifiesto y la documentación | MIT |
 
-**`src/dozen/`** es propio: una aplicación Vulkan mínima escrita para averiguar si la capa Dozen de
-Mesa arranca dentro de un App Container, antes de gastar tiempo en el juego.
+`src/vulkan/functions.txt` es una lista de nombres: las funciones de Vulkan que llama Yakumo.
 
-**El guion de FFmpeg** configura y compila FFmpeg desde su propio código, contra el CRT de UWP.
-FFmpeg es LGPL/GPL según cómo se configure; lo que hay aquí es una receta de compilación, y los
-binarios que salgan son tuyos y llevan los términos de FFmpeg.
+## Retirada
 
-**Aquí no hay capturas de pantalla.**
-
-## Retirada y contacto
-
-Si tienes derechos sobre este material y quieres que algo de aquí se quite o se cambie, escribe a
-**jajdpmail@gmail.com**. Las peticiones de quien tiene los derechos se atienden sin discutir.
+Escribe a **jajdpmail@gmail.com** y se retira. Sin discusión y sin demora.

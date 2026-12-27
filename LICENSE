@@ -22,17 +22,14 @@ SOFTWARE.
 
 ---
 
-This MIT license covers the FIRST-PARTY work in this repository: the UWP layer and the Vulkan
-probe (src/), the patch, build and packaging tooling (tools/), the package manifest (package/),
-and the documentation.
+What each part is, in this repository:
 
-It is the license of the code this patches, TeamGDB/Yakumo
-(https://github.com/TeamGDB/Yakumo), MIT, Copyright (c) 2026 PSPRecomp contributors. The FFmpeg
-build script here is a recipe: FFmpeg is LGPL/GPL depending on how it is configured, and the
-binaries it produces on your machine carry FFmpeg's own terms, not this license.
+- The way in for the console and the library that stands in for Vulkan (src/), the scripts (tools/),
+  the manifest and the settings (package/), what the patch adds (patches/) and the documentation are
+  FIRST-PARTY work, under the license above.
+- The lines that patches/01-yakumo-uwp.patch quotes so that it knows where each change goes are from
+  TeamGDB/Yakumo (https://github.com/TeamGDB/Yakumo), under the same MIT License, Copyright (c) 2026
+  PSPRecomp contributors, Copyright (c) 2026 Yakumo contributors. NOTICE.md counts them.
 
-This license does NOT and cannot grant rights in Monster Hunter Portable 3rd, its code, its
-assets or its trademarks.
-This repository contains no game ROM, no game assets and no built executable. What is quoted
-here of other people's work - how much of it, what it is and where it comes from - is measured
-in NOTICE.md.
+This license does NOT and cannot grant rights in Monster Hunter Portable 3rd, its code, its assets or
+its trademarks. This repository contains no disc image, no game assets and no built executable.

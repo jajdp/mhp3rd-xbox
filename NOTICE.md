@@ -4,36 +4,28 @@
 
 ## Not affiliated
 
-This is an unofficial, noncommercial fan project. It is **not affiliated with, endorsed by or
-connected to Capcom, Sony or Microsoft**, nor to [TeamGDB](https://github.com/TeamGDB/Yakumo), the
-authors of Yakumo, nor to the Mesa project. *Monster Hunter Portable 3rd*, *Xbox* and all related
-names and marks are the property of their respective owners.
-
-Nothing here is for sale, and nothing here is monetized.
+Unofficial, noncommercial fan project. **Not affiliated with, endorsed by or connected to** Capcom, Sony, Microsoft, or the authors of
+the projects it builds on. *Monster Hunter Portable 3rd*, *PSP*, *PlayStation*, *Xbox* and all related names and marks belong to their
+respective owners. Nothing here is for sale.
 
 ## What this repository does not distribute
 
-No ISO. No game data, assets, music or movies. No built executable. No `.msix`. No save data. No
-package tiles. And no third-party binaries: not Mesa, not Dozen, not SDL3, and not the FFmpeg this
-builds — the script that builds it is here, the result is not.
+No disc image. No game code, neither as it is on the disc nor translated. No built binary or package. No save data. None of the
+libraries that go in the package. No package images: the ones used on the console were made from the game's own artwork. No signing
+certificate, and no thumbprint of one. The `.gitignore` blocks all of it.
+
+The scripts download the other projects from where their authors publish them, on your PC, when you run them. The disc image is yours,
+and never travels through here.
 
 ## What it does contain of other people's work
 
-**Patches against Yakumo**, which is **MIT**. The patch script quotes the lines of its source that
-each change checks before writing, so that it fails safely instead of corrupting a tree it does not
-recognise. MIT permits this, and this repository is released under
-[that same license](LICENSE).
+| | Lines | What it is | License |
+|---|---|---|---|
+| From Yakumo | 120 | In `patches/01-yakumo-uwp.patch`: the 5 lines it replaces and the 115 around them, which the patch needs to find its place | [MIT](LICENSE), © 2026 PSPRecomp contributors, © 2026 Yakumo contributors |
+| Ours | the rest | What the patch adds, the way in for the console, the library that stands in for Vulkan, the scripts, the manifest and the documentation | MIT |
 
-**`src/dozen/`** is first-party: a minimal Vulkan application written to find out whether Mesa's
-Dozen layer comes up inside an App Container, before spending time on the game itself.
+`src/vulkan/functions.txt` is a list of names: the Vulkan functions that Yakumo calls.
 
-**The FFmpeg build script** configures and builds FFmpeg from its own sources, against the UWP CRT.
-FFmpeg is LGPL/GPL depending on how it is configured; what is here is a build recipe, and the
-resulting binaries are yours and carry FFmpeg's own terms.
+## Takedown
 
-**There are no screenshots here.**
-
-## Takedown and contact
-
-If you hold rights in this material and want something here removed or changed, write to
-**jajdpmail@gmail.com**. Requests from rights holders are honoured without argument.
+Write to **jajdpmail@gmail.com** and it comes down. No argument, no delay.

@@ -1,52 +1,65 @@
-# Nothing that belongs to the game ever goes in here.
+# Nothing that belongs to the game ever goes in here. Blocked by extension, so it cannot slip in
+# by accident, and not as a substitute for reading NOTICE.md.
 
-# ISOs and dumps
+# discs, whole or in parts, and what comes out of them
 *.iso
+*.iso.*
 *.cso
-*.pbp
 *.chd
-*.parte*
-
-# game data, mods and saves
-datos/
-mods/
-*.sav
 *.bin
+*.elf
+*.ELF
+*.pbp
+*.zip
+*.7z
 
-# build output
+# executables, debug info and packages
 *.exe
 *.dll
+*.pdb
+*.ilk
 *.lib
 *.obj
-*.pdb
 *.msix
+*.msixbundle
 *.appx
-build/
-build-*/
-contenido/
-out/
+*.appxbundle
+*.appxsym
+*.appxupload
 
 # signing certificates: yours is yours
 *.pfx
 *.p12
 *.cer
+*.snk
+*_TemporaryKey.*
 
-# logs
+# saves and logs
+ms0/
+SAVEDATA/
 *.log
-_registros/
+entorno.txt
 
-# Python / editors / OS
+# build trees, in case this is cloned next to one
+bin/
+obj/
+generated/
+overlays/
+build/
+.vs/
+
+# Python
 __pycache__/
 *.py[cod]
-.venv/
-venv/
-.vs/
+
+# editors and OS
 .vscode/
+.idea/
 *.swp
 *.tmp
 Thumbs.db
 desktop.ini
 .DS_Store
 
-# The package tiles are supplied by whoever packages (docs/ASSETS.md).
-package/Assets/*.png
+# Your own images for the package (docs/ASSETS.md); no game art is distributed here.
+package/Assets/

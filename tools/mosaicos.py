@@ -1,36 +1,56 @@
-"""Mosaicos del paquete del port (etapa 4): la pantalla de título del juego, recortada a cada tamaño.
-
-Sale de docs\\imagenes\\01-pc-titulo.png, una captura de la copia del usuario; el paquete es para
-su consola y no se publica. Uso: py -3.13 mosaicos.py   (los deja en package\\Assets\\)
-
-Solo sirve mientras no haya arte del usuario. Desde el 2026-09-28 lo hay en dependencias-usuario\\Display
-Images\\, y los mosaicos los pone Recompilaciones\\herramientas\\identidad-visual.py; entonces este script se niega.
-"""
+# Dibuja una imagen provisional por cada una que falte: un fondo liso con una M. Solo hace falta Python.
+#   mosaicos.py <carpeta Assets>
+# No pisa ninguna que ya esté, ni dibuja las variantes de una que ya está. Las medidas: docs/ASSETS.es.md.
 import os
-import pathlib
+import struct
+import sys
+import zlib
 
-from PIL import Image
+MEDIDAS = {
+    "Square44x44Logo.png": (44, 44),
+    "Square44x44Logo.scale-200.png": (88, 88),
+    "Square44x44Logo.targetsize-24_altform-unplated.png": (24, 24),
+    "Square150x150Logo.png": (150, 150),
+    "Square150x150Logo.scale-200.png": (300, 300),
+    "SplashScreen.png": (620, 300),
+    "SplashScreen.scale-200.png": (1240, 600),
+    "StoreLogo.png": (50, 50),
+    "StoreLogo.scale-200.png": (100, 100),
+}
+FONDO, TRAZO = (24, 26, 34, 255), (236, 238, 245, 255)
+# La letra, en una cuadrícula de 5 por 7.
+LETRA = ("#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#")
 
-AQUI = pathlib.Path(__file__).resolve().parent
-ARTE = AQUI.parent.parent / "dependencias-usuario" / "Display Images"
-if any(ARTE.glob("xbox-*.png")):
-    raise SystemExit("hay arte del usuario en dependencias-usuario\\Display Images: los mosaicos los pone "
-                     "identidad-visual.py --xbox \"Monster Hunter Portable 3rd\" --zona IA")
-ORIGEN = AQUI.parent.parent / "docs" / "imagenes" / "01-pc-titulo.png"
-SALIDA = AQUI / "package" / "Assets"
-TAMANOS = {"StoreLogo.png": (50, 50), "Square44x44Logo.png": (44, 44), "Square150x150Logo.png": (150, 150),
-           "Wide310x150Logo.png": (310, 150), "SplashScreen.png": (620, 300)}
 
-titulo = Image.open(ORIGEN).convert("RGB")
-SALIDA.mkdir(parents=True, exist_ok=True)
-for nombre, (w, h) in TAMANOS.items():
-    # Cubrir el tamaño sin deformar: escalar por el lado que falta y recortar al centro.
-    escala = max(w / titulo.width, h / titulo.height)
-    im = titulo.resize((round(titulo.width * escala), round(titulo.height * escala)), Image.LANCZOS)
-    x0 = (im.width - w) // 2
-    y0 = (im.height - h) // 2
-    im = im.crop((x0, y0, x0 + w, y0 + h))
-    tmp = SALIDA / (nombre + ".tmp")
-    im.save(tmp, format="PNG")
-    os.replace(tmp, SALIDA / nombre)
-print("mosaicos en", SALIDA)
+def dibujar(ancho, alto):
+    lado = max(1, min(ancho, alto) * 5 // 8 // 7)
+    x0, y0 = (ancho - 5 * lado) // 2, (alto - 7 * lado) // 2
+    filas = []
+    for y in range(alto):
+        fila = bytearray(b"\0")
+        j = (y - y0) // lado
+        for x in range(ancho):
+            i = (x - x0) // lado
+            fila += bytes(TRAZO if 0 <= j < 7 and 0 <= i < 5 and LETRA[j][i] == "#" else FONDO)
+        filas.append(bytes(fila))
+    return b"".join(filas)
+
+
+def trozo(tipo, datos):
+    return struct.pack(">I", len(datos)) + tipo + datos + struct.pack(">I", zlib.crc32(tipo + datos))
+
+
+def main():
+    carpeta = sys.argv[1]
+    puestas = set(os.listdir(carpeta))
+    for nombre, (ancho, alto) in MEDIDAS.items():
+        if nombre in puestas or nombre.split(".")[0] + ".png" in puestas:
+            print("ya estaba", nombre)
+            continue
+        with open(os.path.join(carpeta, nombre), "wb") as f:
+            f.write(b"\x89PNG\r\n\x1a\n" + trozo(b"IHDR", struct.pack(">IIBBBBB", ancho, alto, 8, 6, 0, 0, 0))
+                    + trozo(b"IDAT", zlib.compress(dibujar(ancho, alto), 9)) + trozo(b"IEND", b""))
+        print("dibujada", nombre, f"{ancho}x{alto}")
+
+
+main()
