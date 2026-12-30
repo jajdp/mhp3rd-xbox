@@ -16,7 +16,7 @@ and the films.
   script went through the start of the game on the console: the title, making the character, saving, the village and its hot springs.
 - **The version of that day had no music or films. The next one has them**, and it is the one made here. Both have been seen and
   heard on the console.
-- **Nobody has confirmed a whole hunt yet**, nor what comes after.
+- **One quest has been played too**, on the console and with a controller, and it went well. Nobody has confirmed what comes after.
 
 If you get further, [say so here](https://github.com/jajdp/mhp3rd-xbox/issues/1).
 

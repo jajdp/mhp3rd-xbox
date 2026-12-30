@@ -5,6 +5,13 @@ All notable changes to this repository. Dates are `YYYY-MM-DD`.
 The versions here are **the repository's**, not the package's. The package's is whatever you pass to
 `tools\empaquetar.ps1 -Version`, and it has to go up with every package you install.
 
+## [1.1.1] — 2026-12-30
+
+### Changed
+
+- **One quest has been played on the console, with a controller, and it went well.** The README still said that nobody had confirmed
+  one. The recipe is the same.
+
 ## [1.1.0] — 2026-12-27
 
 ### Fixed

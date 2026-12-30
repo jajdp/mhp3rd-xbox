@@ -16,7 +16,7 @@ películas.
   recorrió en la consola el principio del juego: el título, la creación del personaje, guardar, la aldea y sus termas.
 - **La versión de ese día no tenía música ni películas. La siguiente sí**, y es la que se hace aquí. Las dos cosas se han visto y oído
   en la consola.
-- **Nadie ha confirmado todavía una cacería entera**, ni lo que viene después.
+- **También se ha jugado una misión**, en la consola y con mando, y fue bien. Nadie ha confirmado lo que viene después.
 
 Si llegas más lejos, [cuéntalo aquí](https://github.com/jajdp/mhp3rd-xbox/issues/1).
 
