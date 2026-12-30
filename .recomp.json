@@ -1,0 +1,55 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Monster Hunter Portable 3rd HD Ver.",
+  "wikidata": "Q3321551",
+  "system": "PSP",
+  "type": "recomp",
+  "original": {
+    "region": "Japan",
+    "serial": "NPJB-40001",
+    "files": [
+      {
+        "name": "EBOOT.BIN"
+      }
+    ]
+  },
+  "project": "Yakumo for Xbox (UWP port)",
+  "status": "playable",
+  "targets": [
+    "Xbox Series"
+  ],
+  "toolchain": [
+    "Psprecomp",
+    "Mesa"
+  ],
+  "approach": "UWP port of Yakumo, a static recompilation made with PSPRecomp; it draws with Vulkan, which Mesa turns into Direct3D 12.",
+  "started": "2026-09-27",
+  "maintainers": [
+    {
+      "name": "jajdp",
+      "link": "https://github.com/jajdp"
+    }
+  ],
+  "links": [
+    {
+      "label": "Original project",
+      "url": "https://github.com/TeamGDB/Yakumo"
+    },
+    {
+      "label": "Recompiler",
+      "url": "https://github.com/jessicanataliagta/PSPRecomp"
+    }
+  ],
+  "help": [
+    "Go on with the quests and report how far it gets",
+    "Make it go on where it was when the console closes it in the background",
+    "Test it on an Xbox Series S"
+  ],
+  "tags": [
+    "xbox",
+    "uwp",
+    "dev-mode",
+    "action"
+  ],
+  "notes": "This is a port: the recompilation is Yakumo, by TeamGDB, with PSPRecomp, by jessicanataliagta. This repository has what the Xbox needs, as a recipe to build it, with no executables. On a Series X the beginning and one quest were played with a controller, and it runs well, with music and films and at twice the original resolution (960×544). In the village it holds the original's 30 FPS. Still to check: the rest of the game. If the console closes it in the background, it starts over."
+}
