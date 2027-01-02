@@ -3,7 +3,7 @@
 Cómo coger [Yakumo](https://github.com/TeamGDB/Yakumo), la recompilación estática de *Monster Hunter Portable 3rd HD Ver.*, y hacerla
 correr **en una Xbox Series X en modo desarrollador**, con tu propia copia del juego.
 
-*(English: [README.md](README.md))*
+*(English: [README.md](README.md))* · **[¿Algo falla?](#algo-falla)**
 
 No es un emulador. Yakumo traduce a C++ el código de PSP del juego, y aquí ese C++ se compila para la consola, con la música y las
 películas.
@@ -73,6 +73,19 @@ Es lo que costó tiempo. Los guiones ya se ocupan de todo:
 El detalle está en [HOW-IT-WORKS.es.md](docs/HOW-IT-WORKS.es.md), y [cómo se
 comprobó](docs/HOW-IT-WORKS.es.md#cómo-se-ha-comprobado).
 
+## ¿Algo falla?
+
+**[Avísanos aquí](https://github.com/jajdp/mhp3rd-xbox/issues/new/choose)**, tanto si es el juego como si es un paso de la guía. El
+formulario pide tu versión, dónde juegas, cómo se repite y **una prueba: el registro, una foto o un vídeo**. Sin ella solo podemos adivinar.
+
+- **El registro**: `yakumo.log` y el de la vez anterior, `yakumo-previous.log`. En el portal de la consola, con el juego cerrado, están en
+  **File explorer** → **LocalAppData** → la carpeta que empieza por `MonsterHunterPortable3rd` → `LocalState`, y se bajan con el icono de
+  la columna **Save**.
+- **Una foto o un vídeo**: con el móvil vale. El portal también hace fotos, en **Media capture** → **Capture Screenshot**.
+- **Tu partida**, si puedes, dentro de un `.zip`: los archivos de `LocalState\ms0\PSP\SAVEDATA\ULJM05800`. Nos ahorra jugar hasta ahí.
+
+Si te va bien, también hay un formulario para decirlo: es lo que menos sabemos.
+
 ## Créditos y licencia
 
 **Casi nada de lo que hace que esto funcione es nuestro.** Este repositorio es una receta que junta el trabajo de otros; sin
@@ -94,7 +107,7 @@ cualquiera de estas piezas no habría port.
 **Recompilaciones**, con [licencia MIT](LICENSE).
 
 TeamGDB no tiene nada que ver con este port, y no le da soporte. Si algo falla aquí, cuéntalo
-[aquí](https://github.com/jajdp/mhp3rd-xbox/issues), y no a ellos.
+[aquí](#algo-falla), y no a ellos.
 
 *Monster Hunter Portable 3rd HD Ver.* es © Capcom. Este proyecto no tiene relación con Capcom, con Sony, con Microsoft ni con los
 autores de los proyectos de arriba, y no distribuye nada que les pertenezca: mira [`NOTICE.es.md`](NOTICE.es.md). Los titulares de

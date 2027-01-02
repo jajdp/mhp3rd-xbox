@@ -184,5 +184,7 @@ and the copy Windows leaves under **Intermediate Certification Authorities**.
 | Uploading fails | The game has not been opened yet, and its folder does not exist until then (step 7). Or that file is already there: the portal does not replace it, so delete it first |
 | Yakumo's setup screen comes up again | One of the twelve files is missing from `LocalState`, or they were uploaded inside a `.zip` (step 7) |
 
+If what happens to you is not in the table, [tell us](../README.md#something-fails).
+
 What the game says about itself is in `LocalState\yakumo.log`, which starts over every time it is opened; the one before is kept as
 `yakumo-previous.log`. The first time it finds the parts, it says `[uwp] disc image joined from 9 parts`.

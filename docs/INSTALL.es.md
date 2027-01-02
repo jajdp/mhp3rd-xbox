@@ -186,5 +186,7 @@ Windows deja en **Entidades de certificación intermedias**.
 | Falla la subida | El juego no se ha abierto todavía, y hasta entonces no existe su carpeta (paso 7). O ese archivo ya está allí: el portal no lo cambia, así que bórralo antes |
 | Vuelve a salir la pantalla de configuración de Yakumo | Falta en `LocalState` alguno de los doce archivos, o se subieron dentro de un `.zip` (paso 7) |
 
+Si lo que te pasa no está en la tabla, [avísanos](../README.es.md#algo-falla).
+
 Lo que el juego cuenta de sí mismo está en `LocalState\yakumo.log`, que empieza de nuevo cada vez que se abre; el anterior queda como
 `yakumo-previous.log`. La primera vez que encuentra las partes, dice `[uwp] disc image joined from 9 parts`.

@@ -5,6 +5,16 @@ All notable changes to this repository. Dates are `YYYY-MM-DD`.
 The versions here are **the repository's**, not the package's. The package's is whatever you pass to
 `tools\empaquetar.ps1 -Version`, and it has to go up with every package you install.
 
+## [1.1.2] — 2027-01-02
+
+Only the documentation changes. Coming from 1.1.1, there is nothing to do.
+
+### Added
+
+- **Where to tell us that something fails.** The README has a section for it, **Something fails?**, with the link to the form, which file
+  the log is and where to get it. The form asks for what it takes to find a fault: the version, where it happens, how to repeat it and one
+  proof.
+
 ## [1.1.1] — 2026-12-30
 
 ### Changed
